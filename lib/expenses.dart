@@ -30,31 +30,35 @@ class _ExpensesState extends State<Expenses>{
   void _openAddExpense() {
     showModalBottomSheet(context: context, builder: (ctx) => SizedBox(child: NewExpense())
     );
-
   }
+  
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('My ExpenseTracker'),
-        actions: [
-         Padding(
-           padding: const EdgeInsets.only(right: 20),
-           child: IconButton(
-            onPressed: _openAddExpense,
-            icon: Icon(Icons.add),),
-         ),
-        ],
-        
-      ),
-      body: Column(
-        children:[
-          Text('The chart'),
-        Expanded(
-          child: ExpensesList(expenses: _registeredExpenses), 
-          ),  
-        ],
-      ),);
+    return Expanded(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('My ExpenseTracker'),
+          actions: [
+           Padding(
+             padding: const EdgeInsets.only(right: 20),
+             child: IconButton(
+              onPressed: _openAddExpense,
+              icon: Icon(Icons.add),),
+          
+           ),
+          ],
+
+        ),
+        body: Column(
+          children:[
+            Text('The chart'),
+          Expanded(
+            child: ExpensesList(expenses: _registeredExpenses), 
+            ),  
+          ],
+        ),),
+    );
+    
 
     
   }
