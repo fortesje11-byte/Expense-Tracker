@@ -10,7 +10,7 @@ enum Category { food, travel, leisure, work }
 
 const categoryIcons = {
   Category.food: Icons.lunch_dining,
-  Category.travel: Icons.flight_class_rounded,
+  Category.travel: Icons.flight,
   Category.leisure: Icons.movie,
   Category.work: Icons.work,
 };
