@@ -1,3 +1,4 @@
+import 'package:expense_tracker_app/widgets/chart/chart.dart';
 import 'package:expense_tracker_app/widgets/new_expense.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker_app/widgets/expenses_list.dart';
@@ -29,6 +30,7 @@ class _ExpensesState extends State<Expenses>{
 
   void _openAddExpense() {
     showModalBottomSheet(
+      useSafeArea: true,
       isScrollControlled: true,
       context: context, 
     builder: (ctx) => NewExpense(openAddExpense: _addExpense),
@@ -63,6 +65,9 @@ class _ExpensesState extends State<Expenses>{
   
   @override
   Widget build(BuildContext context) {
+final width = MediaQuery.of(context).size.width;
+    
+
   Widget mainContent = Center(
     child: Text('No expenses found. Start adding some!'),
     );
@@ -77,6 +82,7 @@ class _ExpensesState extends State<Expenses>{
     return Expanded(
       child: Scaffold(
         appBar: AppBar(
+          centerTitle: false,
           title: Text('My ExpenseTracker'),
           actions: [
            Padding(
@@ -89,14 +95,20 @@ class _ExpensesState extends State<Expenses>{
           ],
 
         ),
-        body: Column(
+        body: width <600 ? 
+        Column(
           children:[
-            Text('The chart'),
+            Chart(expenses: _registeredExpenses),
           Expanded(
             child: mainContent,
             ),  
           ],
-        ),),
+        ) : Row(children: [
+          Expanded(child: Chart(expenses: _registeredExpenses),
+          ),
+          Expanded(child: mainContent),
+        ],),
+        ),
     );
   }
 }
