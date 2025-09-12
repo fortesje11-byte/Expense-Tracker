@@ -4,27 +4,28 @@ import 'package:flutter/material.dart';
 import 'package:expense_tracker_app/widgets/expenses_list.dart';
 import 'package:expense_tracker_app/models/expense.dart';
 
-
-class Expenses extends StatefulWidget{
+class Expenses extends StatefulWidget {
   const Expenses({super.key});
+
   @override
   State<Expenses> createState() {
-  return _ExpensesState();
+    return _ExpensesState();
   }
 }
 
-class _ExpensesState extends State<Expenses>{
-
+class _ExpensesState extends State<Expenses> {
   final List<Expense> _registeredExpenses = [
-    Expense(title: 'Flutter Course', 
-    amount: 600.99, 
-    date: DateTime.now(),
-    category: Category.work,
+    Expense(
+      title: 'Flutter Course',
+      amount: 600.99,
+      date: DateTime.now(),
+      category: Category.work,
     ),
-    Expense(title: 'Cinema',                                      
-    amount: 500.69, 
-    date: DateTime.now(),
-    category: Category.leisure,
+    Expense(
+      title: 'Cinema',
+      amount: 500.69,
+      date: DateTime.now(),
+      category: Category.leisure,
     ),
   ];
 
@@ -32,25 +33,28 @@ class _ExpensesState extends State<Expenses>{
     showModalBottomSheet(
       useSafeArea: true,
       isScrollControlled: true,
-      context: context, 
-    builder: (ctx) => NewExpense(openAddExpense: _addExpense),
+      context: context,
+      builder: (ctx) => NewExpense(openAddExpense: _addExpense),
     );
   }
+
   void _addExpense(Expense expense) {
-    setState(() {   
+    setState(() {
       _registeredExpenses.add(expense);
-    });                   
+    });
   }
+
   void _removeExpense(Expense expense) {
     final expenseIndex = _registeredExpenses.indexOf(expense);
     setState(() {
       _registeredExpenses.remove(expense);
     });
+
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        duration: Duration(seconds: 3),
-        content: Text('Expense deleted.'),
+        duration: const Duration(seconds: 3),
+        content: const Text('Expense deleted.'),
         action: SnackBarAction(
           label: 'Undo',
           onPressed: () {
@@ -59,56 +63,52 @@ class _ExpensesState extends State<Expenses>{
             });
           },
         ),
-        ),
-        );        
+      ),
+    );
   }
-  
+
   @override
   Widget build(BuildContext context) {
-final width = MediaQuery.of(context).size.width;
-    
+    final width = MediaQuery.of(context).size.width;
 
-  Widget mainContent = Center(
-    child: Text('No expenses found. Start adding some!'),
+    Widget mainContent = const Center(
+      child: Text('No expenses found. Start adding some!'),
     );
 
-    if (_registeredExpenses.isNotEmpty){
+    if (_registeredExpenses.isNotEmpty) {
       mainContent = ExpensesList(
-              expenses: _registeredExpenses,
-               onRemoveExpense: _removeExpense,
-               );
+        expenses: _registeredExpenses,
+        onRemoveExpense: _removeExpense,
+      );
     }
 
-    return Expanded(
-      child: Scaffold(
-        appBar: AppBar(
-          centerTitle: false,
-          title: Text('My ExpenseTracker'),
-          actions: [
-           Padding(
-             padding: const EdgeInsets.only(right: 20),
-             child: IconButton(
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: false,
+        title: const Text('My ExpenseTracker'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 20),
+            child: IconButton(
               onPressed: _openAddExpense,
-              icon: Icon(Icons.add),),
-          
-           ),
-          ],
-
-        ),
-        body: width <600 ? 
-        Column(
-          children:[
-            Chart(expenses: _registeredExpenses),
-          Expanded(
-            child: mainContent,
-            ),  
-          ],
-        ) : Row(children: [
-          Expanded(child: Chart(expenses: _registeredExpenses),
+              icon: const Icon(Icons.add),
+            ),
           ),
-          Expanded(child: mainContent),
-        ],),
-        ),
+        ],
+      ),
+      body: width < 600
+          ? Column(
+              children: [
+                Chart(expenses: _registeredExpenses),
+                Expanded(child: mainContent),
+              ],
+            )
+          : Row(
+              children: [
+                Expanded(child: Chart(expenses: _registeredExpenses)),
+                Expanded(child: mainContent),
+              ],
+            ),
     );
   }
 }
